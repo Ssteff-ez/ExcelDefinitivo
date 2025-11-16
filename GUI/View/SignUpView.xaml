@@ -1,0 +1,316 @@
+﻿<Window x:Class="GUI.View.SignUpView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
+        Title="SignUpView" Height="700" Width="1000"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="Transparent"
+        AllowsTransparency="True"
+        MouseDown="Window_MouseDown">
+
+    <Window.Resources>
+        <!-- Botón redondeado -->
+        <Style x:Key="buttonBlack" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="60"/>
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="Margin" Value="0,20,0,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="50" Padding="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="Gray"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--Icono superior-->
+        <Style x:Key="iconApp" TargetType="Image">
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--Textos-->
+        <Style x:Key="text" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#363636"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+        </Style>
+
+        <!--TextBox Estilo-->
+        <Style x:Key="textBoxStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#363636"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Margin" Value="0,5,0,15"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="5"
+                                BorderBrush="#E0E0E0"
+                                BorderThickness="1">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                        Margin="5,0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--PasswordBox Estilo-->
+        <Style x:Key="passwordBoxStyle" TargetType="PasswordBox">
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#363636"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Margin" Value="0,5,0,15"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="5"
+                                BorderBrush="#E0E0E0"
+                                BorderThickness="1">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                        Margin="5,0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--Botón de Rol-->
+        <Style x:Key="roleButton" TargetType="RadioButton">
+            <Setter Property="Background" Value="#F5F5F5"/>
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="Height" Value="100"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <ContentPresenter HorizontalAlignment="Center" 
+                                                VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Background" Value="#7303c0"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="BorderBrush" Value="#7303c0"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="#7303c0"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--Botón de acción-->
+        <Style x:Key="actionButton" TargetType="Button">
+            <Setter Property="Background" Value="#7303c0"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="30,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="5" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#5c0299"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--Botón cancelar-->
+        <Style x:Key="cancelButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="Padding" Value="30,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F5F5F5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="350"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!--Parte izquierda-->
+        <Border Grid.Column="0" Background="#7303c0">
+            <StackPanel VerticalAlignment="Center">
+                <Image Source="/Imagenes2/Logo2.png" Width="250" Height="173" Margin="0,0,0,20"/>
+
+                <TextBlock Text="Bienvenidos a SICU"
+                           Foreground="#DBDBDB"
+                           FontSize="25"
+                           FontWeight="SemiBold"
+                           FontFamily="Century Gothic"
+                           TextAlignment="Center"
+                           Margin="0,3,0,0"/>
+
+                <TextBlock Text="¡Puedes Registrarte Justo Aquí!"
+                           Foreground="#DBDBDB"
+                           FontSize="18"
+                           FontFamily="Century Gothic"
+                           TextAlignment="Center"
+                           Margin="0,8,0,0"/>
+
+                <Button Style="{StaticResource buttonBlack}" Click="NavigateToLogin_Click">
+                    <fa:ImageAwesome Icon="AngleRight" 
+                                    Foreground="#7303c0" 
+                                    Width="25" 
+                                    Height="25"
+                                    Margin="3,0,0,0"/>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <!--Parte Derecha-->
+        <Border Grid.Column="1" Padding="30" Background="White" CornerRadius="0,25,25,0" MouseDown="Border_MouseDown">
+            <Grid>
+                <!-- Botones de control de ventana -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                    <Image Source="/Imagenes2/menos.png" Width="20" Margin="0,0,15,0" 
+                           Style="{StaticResource iconApp}" MouseDown="MinimizeWindow_Click"/>
+                    <Image Source="/Imagenes2/x.png" Width="20" Margin="0,0,0,0" 
+                           Style="{StaticResource iconApp}" MouseDown="CloseWindow_Click"/>
+                </StackPanel>
+
+                <!-- Formulario -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="455">
+
+                    <TextBlock Text="Crear Cuenta"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#363636"
+                               Margin="0,0,0,1"
+                               HorizontalAlignment="Center"/>
+
+                    <!-- Nombre -->
+                    <TextBlock Text="Nombre:" Style="{StaticResource text}"/>
+                    <TextBox x:Name="txtNombre" 
+                             Style="{StaticResource textBoxStyle}"/>
+
+                    <!-- Apellido -->
+                    <TextBlock Text="Apellido:" Style="{StaticResource text}"/>
+                    <TextBox x:Name="txtApellido" 
+                             Style="{StaticResource textBoxStyle}"/>
+
+                    <!-- Documento -->
+                    <TextBlock Text="Documento:" Style="{StaticResource text}"/>
+                    <TextBox x:Name="txtCarnet" 
+                             Style="{StaticResource textBoxStyle}"/>
+
+                    <!-- Correo -->
+                    <TextBlock Text="Correo:" Style="{StaticResource text}"/>
+                    <TextBox x:Name="txtCorreo" 
+                             Style="{StaticResource textBoxStyle}"/>
+
+                    <!-- Carrera -->
+                    <TextBlock Text="Carrera:" Style="{StaticResource text}"/>
+                    <TextBox x:Name="txtCarrera" 
+                             Style="{StaticResource textBoxStyle}"/>
+
+                    <!-- Teléfono -->
+                    <TextBlock Text="Teléfono:" Style="{StaticResource text}"/>
+                    <TextBox x:Name="txtTelefono" 
+                             Style="{StaticResource textBoxStyle}"/>
+
+                    <!-- Botones -->
+                    <StackPanel Orientation="Horizontal" 
+                                HorizontalAlignment="Center" 
+                                Margin="0,15,0,0">
+                        <Button Content="Cancelar" 
+                                Style="{StaticResource cancelButton}"
+                                Click="Cancel_Click"/>
+                        <Button Content="Registrarse" 
+                                Style="{StaticResource actionButton}"
+                                Click="SignUp_Click"/>
+                    </StackPanel>
+
+
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
